@@ -32,6 +32,7 @@ p{margin:.6em 0 0;max-width:62ch}
 .top{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;min-height:min(92vh,720px);padding-block:32px}
 .name{font-size:clamp(54px,9vw,104px);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .name b{font-weight:300;margin-left:.07em;color:#fff;text-shadow:0 0 .05em var(--glow),0 0 .16em var(--lamp),0 0 .4em var(--lamp)}
+.tm{font:500 .17em/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dim);vertical-align:top;position:relative;top:.9em;margin-left:.35em}
 .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
 .top picture>*{width:min(100%,520px);margin:auto}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font-weight:600}
@@ -63,7 +64,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 <body>
 <header class="in top">
   <div>
-    <h1 class="name" aria-label="Sidelight">SIDE<b>LIGHT</b></h1>
+    <h1 class="name" aria-label="Sidelight">SIDE<b>LIGHT</b><sup class="tm">&trade;</sup></h1>
     <p class="lead">Live hockey on your desk. A small round screen with the score, every play, and a goal light when <span data-team="the # score">your team scores</span>.</p>
     <p>Free for all 32 NHL teams. You need one ready-made board and about ten minutes.</p>
     <label class="pick" id="choose" hidden>Your team <select id="team"></select></label>
@@ -169,7 +170,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 </main>
 
 <footer class="in">
-  <p>Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.</p>
+  <p>Sidelight&trade; is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.</p>
   <p><a href="LICENSE.txt">License</a> &nbsp; <a href="CREDITS.txt">Credits</a></p>
 </footer>
 <script src="team.js"></script>

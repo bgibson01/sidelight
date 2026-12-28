@@ -1,6 +1,6 @@
 <p align="center"><img src="images/startup.gif" width="300" alt="The Sidelight name lighting up on a small round screen"></p>
 
-# Sidelight
+# Sidelight™
 
 **Live hockey on your desk.** Sidelight turns a small round touch screen into a live tracker for your NHL team: the score, the clock, every play on the rink, and a goal light when your team scores.
 
