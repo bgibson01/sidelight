@@ -26,7 +26,7 @@ It is free. You need one ready-made board, a USB cable and about ten minutes. Th
 
 ## What you need
 
-- **Waveshare ESP32-S3 Touch AMOLED 1.43"**, the round one with 466 x 466 pixels. Other boards will not work, even similar ones.
+- The [**Waveshare ESP32-S3-Touch-AMOLED-1.43**](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm), a round touch screen board. Check the full name before you buy: the **1.43C** and the **ESP32-C6** version look almost the same, but Sidelight does not work on them.
 - A USB-C cable that carries data, not only power
 - A computer with Chrome or Edge, for installing
 - 2.4 GHz Wi-Fi
