@@ -47,6 +47,9 @@ details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{bor
 footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 .note{display:block;margin-top:20px;padding:14px 18px;border:2px solid #14181d;border-radius:12px;font-weight:600}
 .send{display:block;background:#14181d}.send:hover{background:#2b323b}.send[hidden]{display:none}
+@media(min-width:1000px){.in{max-width:1240px}.top{min-height:0;padding-block:36px 28px}.top picture img{width:460px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.grid .row{grid-template-columns:240px 1fr;gap:28px;padding:0}.grid .row picture img{width:240px}.grid .row:nth-child(even) picture{order:0}.grid h2{font-size:34px}
+.ice{margin-top:36px}.ice,.need{padding-block:52px}.next{padding-bottom:44px}}
 @media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.top picture{order:-1}.top picture img{width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -64,6 +67,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 
 <main>
 <section class="in" aria-label="What it does">
+  <div class="grid">
   <div class="row">
     <picture><source srcset="images/rink.png" media="(prefers-reduced-motion:reduce)"><img src="images/rink.gif" width="480" height="480" loading="lazy" alt="The puck moves across a small rink, then the goalie makes a save"></picture>
     <div><h2>See where it happened</h2><p>Shots, saves, hits and faceoffs show up on the rink where they took place, with the clock, the shots and a countdown on every power play.</p></div>
@@ -79,6 +83,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
   <div class="row">
     <picture><source srcset="images/kaleidoscope.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/kaleidoscope.webp" type="image/webp"><img src="images/kaleidoscope.gif" width="360" height="360" loading="lazy" alt="Kaleidoscope patterns in red, rainbow and ice blue"></picture>
     <div><h2>Something for the intermission</h2><p>Slide two full circles round the edge of the score screen and a kaleidoscope opens. Spin it, draw on it, tilt it.</p></div>
+  </div>
   </div>
   <p class="small">Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026. These pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
 </section>
