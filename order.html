@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:Side;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-BoldItalic.woff2) format("woff2")}
 @font-face{font-family:Side;font-weight:300;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-LightItalic.woff2) format("woff2")}
-:root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--line:#2b2e37}
+:root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--ink:#fff;--glow:#ff5a70;--lamp:#f0082c;--line:#2b2e37}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ice);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
@@ -26,8 +26,8 @@ ol,ul{padding-left:1.2em;margin:.8em 0 0}li{margin:.45em 0;padding-left:.2em}
 .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
 .price{font-size:24px;font-weight:600}
 .small{color:var(--dim);font-size:15px}
-.go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-.go:hover{background:#ff2443}.go:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:var(--ink);font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.go:hover{filter:brightness(1.12)}.go:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ice{background:var(--ice);color:#14181d;color-scheme:light;padding-block:clamp(44px,6vw,80px)}
 .ice .small{color:#4b5661}.ice .go:focus-visible{outline-color:#14181d}
 footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
@@ -94,5 +94,6 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
 </section>
 </main>
 <footer class="in"><p>Prefer to make your own? <a href="index.html">Sidelight is free to install on your own board</a>.</p><p>Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams.</p></footer>
+<script src="team.js"></script>
 </body>
 </html>

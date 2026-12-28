@@ -15,13 +15,15 @@
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <link rel="preload" href="fonts/BarlowCondensed-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Mont;font-weight:500;font-display:swap;src:url(fonts/Montserrat-Medium.woff) format("woff")}
 @font-face{font-family:Side;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-BoldItalic.woff2) format("woff2"),url(fonts/BarlowCondensed-BoldItalic.ttf)}
 @font-face{font-family:Side;font-weight:300;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-LightItalic.woff2) format("woff2"),url(fonts/BarlowCondensed-LightItalic.ttf)}
-:root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--line:#2b2e37}
+:root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--ink:#fff;--glow:#ff5a70;--lamp:#f0082c;--line:#2b2e37}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ice);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+img,canvas{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:3px}
 h1,h2,h3{font-family:Side,"Arial Narrow",sans-serif;font-style:italic;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(34px,5vw,48px)}h3{font-size:28px}
@@ -29,13 +31,15 @@ p{margin:.6em 0 0;max-width:62ch}
 .in{max-width:1120px;margin:auto;padding:0 max(5vw,18px)}
 .top{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;min-height:min(92vh,720px);padding-block:32px}
 .name{font-size:clamp(54px,9vw,104px);font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-.name b{font-weight:300;margin-left:.07em;color:#fff;text-shadow:0 0 .05em #ff5a70,0 0 .16em var(--red),0 0 .4em var(--red)}
+.name b{font-weight:300;margin-left:.07em;color:#fff;text-shadow:0 0 .05em var(--glow),0 0 .16em var(--lamp),0 0 .4em var(--lamp)}
 .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
-.top picture img{width:min(100%,520px);margin:auto}
-.go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-.go:hover{background:#ff2443}.go:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top picture>*{width:min(100%,520px);margin:auto}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font-weight:600}
+select{max-width:100%;min-height:46px;padding:8px 14px;border:2px solid var(--red);border-radius:12px;background:#1b1d24;color:var(--ice);font:inherit;font-weight:500;cursor:pointer}
+.go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:var(--ink);font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.go:hover{filter:brightness(1.12)}select:focus-visible,.go:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,6vw,80px);align-items:center;padding-block:clamp(20px,3vw,40px)}
-.row picture img{width:min(100%,420px);margin:auto}.row:nth-child(even) picture{order:2}
+.row picture>*{width:min(100%,420px);margin:auto}.row:nth-child(even) picture{order:2}
 .small{color:var(--dim);font-size:15px}
 .ice{background:var(--ice);color:#14181d;padding-block:clamp(44px,6vw,80px);margin-top:48px}
 .ice .small{color:#4b5661}
@@ -46,12 +50,13 @@ details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{bor
 .next{padding-block:0 clamp(44px,6vw,80px)}.next .two{margin-top:18px}h3{margin:0;font-size:21px;font-weight:600}
 footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 .note{display:block;margin-top:20px;padding:14px 18px;border:2px solid #14181d;border-radius:12px;font-weight:600}
-.send{display:block;background:#14181d}.send:hover{background:#2b323b}.send[hidden]{display:none}
-@media(min-width:1000px){.in{max-width:1240px}.top{min-height:0;padding-block:36px 28px}.top picture img{width:460px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.grid .row{grid-template-columns:240px 1fr;gap:28px;padding:0}.grid .row picture img{width:240px}.grid .row:nth-child(even) picture{order:0}.grid h2{font-size:34px}
+.send{display:block;background:#14181d;color:#fff}.send:hover{background:#2b323b}
+.extra{display:flex;align-items:center;gap:18px;margin-top:36px}.extra picture{flex:none}.extra picture>*{width:104px}.extra p{margin:0}
+@media(min-width:1000px){.in{max-width:1240px}.top{min-height:0;padding-block:36px 28px}.top picture>*{width:460px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}.grid .row{grid-template-columns:1fr;gap:18px;padding:0;align-content:start}.grid .row picture>*{width:min(100%,300px)}.grid .row:nth-child(even) picture{order:0}.grid h2{font-size:34px}
 .ice{margin-top:36px}.ice,.need{padding-block:52px}.next{padding-bottom:44px}}
 .buy{color:var(--ice);display:inline-block;margin:26px 0 0 22px;padding:14px 0}
-@media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.top picture{order:-1}.top picture img{width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
+@media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.top picture{order:-1}.top picture>*{width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -59,34 +64,35 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 <header class="in top">
   <div>
     <h1 class="name" aria-label="Sidelight">SIDE<b>LIGHT</b></h1>
-    <p class="lead">Live hockey on your desk. A small round screen with the score, every play, and a goal light when your team scores.</p>
+    <p class="lead">Live hockey on your desk. A small round screen with the score, every play, and a goal light when <span data-team="the # score">your team scores</span>.</p>
     <p>Free for all 32 NHL teams. You need one ready-made board and about ten minutes.</p>
+    <label class="pick" id="choose" hidden>Your team <select id="team"></select></label>
     <a class="go" href="#install">Put it on your board</a> <a class="buy" href="order.html">Ready built: coming soon</a>
   </div>
-  <picture><source srcset="images/goal.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/goal.webp" type="image/webp"><img src="images/goal.gif" width="480" height="480" alt="A power play goal: the goal light spins, then the score and the scorer appear"></picture>
+  <picture data-scene="goal"><source srcset="images/goal.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/goal.webp" type="image/webp"><img src="images/goal.gif" width="480" height="480" loading="lazy" alt="A power play goal: the goal light spins, then the score and the scorer appear"></picture>
 </header>
 
 <main>
 <section class="in" aria-label="What it does">
   <div class="grid">
   <div class="row">
-    <picture><source srcset="images/rink.png" media="(prefers-reduced-motion:reduce)"><img src="images/rink.gif" width="480" height="480" loading="lazy" alt="The puck moves across a small rink, then the goalie makes a save"></picture>
+    <picture data-scene="rink"><source srcset="images/rink.png" media="(prefers-reduced-motion:reduce)"><img src="images/rink.gif" width="480" height="480" loading="lazy" alt="The puck moves across a small rink, then the goalie makes a save"></picture>
     <div><h2>See where it happened</h2><p>Shots, saves, hits and faceoffs show up on the rink where they took place, with the clock, the shots and a countdown on every power play.</p></div>
   </div>
   <div class="row">
-    <picture><source srcset="images/wheel.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/wheel.webp" type="image/webp"><img src="images/wheel.gif" width="480" height="480" loading="lazy" alt="The round menu turns: matchup, schedule, standings, roster and settings"></picture>
+    <picture data-scene="wheel"><source srcset="images/wheel.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/wheel.webp" type="image/webp"><img src="images/wheel.gif" width="480" height="480" loading="lazy" alt="The round menu turns: matchup, schedule, standings, roster and settings"></picture>
     <div><h2>Turn the wheel for the rest</h2><p>The next matchup, the full season, the standings, and the roster with player photos. Slide a finger round the edge and tap.</p></div>
   </div>
   <div class="row">
-    <picture><source srcset="images/match.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/match.webp" type="image/webp"><img src="images/match.png" width="480" height="480" loading="lazy" alt="Match my TV: a finger taps when the TV clock shows 17:30, and the delay is set"></picture>
+    <picture data-scene="match"><source srcset="images/match.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/match.webp" type="image/webp"><img src="images/match.png" width="480" height="480" loading="lazy" alt="Match my TV: a finger taps when the TV clock shows 17:30, and the delay is set"></picture>
     <div><h2>In step with your TV</h2><p>Live data often beats the broadcast. Tap when your TV reaches the time on the screen, and the goal light waits for your TV. Or hide scores until you tap.</p></div>
   </div>
-  <div class="row">
-    <picture><source srcset="images/kaleidoscope.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/kaleidoscope.webp" type="image/webp"><img src="images/kaleidoscope.gif" width="360" height="360" loading="lazy" alt="Kaleidoscope patterns in red, rainbow and ice blue"></picture>
-    <div><h2>Something for the intermission</h2><p>Slide two full circles round the edge of the score screen and a kaleidoscope opens. Spin it, draw on it, tilt it.</p></div>
   </div>
+  <div class="extra">
+    <picture data-scene="kaleidoscope"><source srcset="images/kaleidoscope-small.png" media="(prefers-reduced-motion:reduce)"><img src="images/kaleidoscope-small.webp" width="224" height="224" loading="lazy" alt="A kaleidoscope pattern in team colors"></picture>
+    <p><strong>And for the intermission:</strong> slide two full circles round the edge of the score screen, and a kaleidoscope opens in your team&rsquo;s colors.</p>
   </div>
-  <p class="small">Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026. These pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
+  <p class="small"><span data-usual>Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026.</span><span data-sample hidden>Goal and rink: examples with your team&rsquo;s colors and players, not real plays.</span> The pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
 </section>
 
 <section class="ice" id="install">
@@ -166,6 +172,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
   <p>Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.</p>
   <p><a href="LICENSE.txt">License</a> &nbsp; <a href="CREDITS.txt">Credits</a></p>
 </footer>
+<script src="team.js"></script>
 <script>
 const send=document.getElementById('send');
 if(navigator.share&&matchMedia('(pointer:coarse) and (hover:none)').matches){send.hidden=false;send.onclick=()=>navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(()=>{})}
