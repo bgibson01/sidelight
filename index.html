@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sidelight</title>
+<title>Sidelight: live hockey on your desk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sidelight: live hockey on your desk">
@@ -13,9 +13,10 @@
 <link rel="icon" href="images/icon.png">
 <meta name="description" content="Live hockey on your desk. Turn a small round touch screen into a live tracker for your NHL team, free, from your browser.">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<link rel="preload" href="fonts/BarlowCondensed-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Side;font-weight:700;font-style:italic;src:url(fonts/BarlowCondensed-BoldItalic.ttf)}
-@font-face{font-family:Side;font-weight:300;font-style:italic;src:url(fonts/BarlowCondensed-LightItalic.ttf)}
+@font-face{font-family:Side;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-BoldItalic.woff2) format("woff2"),url(fonts/BarlowCondensed-BoldItalic.ttf)}
+@font-face{font-family:Side;font-weight:300;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-LightItalic.woff2) format("woff2"),url(fonts/BarlowCondensed-LightItalic.ttf)}
 :root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--line:#2b2e37}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -45,6 +46,7 @@ details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{bor
 .next{padding-block:0 clamp(44px,6vw,80px)}.next .two{margin-top:18px}h3{margin:0;font-size:21px;font-weight:600}
 footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 .note{display:block;margin-top:20px;padding:14px 18px;border:2px solid #14181d;border-radius:12px;font-weight:600}
+.send{display:block;background:#14181d}.send:hover{background:#2b323b}.send[hidden]{display:none}
 @media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.top picture{order:-1}.top picture img{width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -57,7 +59,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <p>Free for all 32 NHL teams. You need one ready-made board and about ten minutes.</p>
     <a class="go" href="#install">Put it on your board</a>
   </div>
-  <picture><source srcset="images/goal.png" media="(prefers-reduced-motion:reduce)"><img src="images/goal.gif" width="480" height="480" alt="A power play goal: the goal light spins, then the score and the scorer appear"></picture>
+  <picture><source srcset="images/goal.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/goal.webp" type="image/webp"><img src="images/goal.gif" width="480" height="480" alt="A power play goal: the goal light spins, then the score and the scorer appear"></picture>
 </header>
 
 <main>
@@ -67,15 +69,15 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <div><h2>See where it happened</h2><p>Shots, saves, hits and faceoffs show up on the rink where they took place, with the clock, the shots and a countdown on every power play.</p></div>
   </div>
   <div class="row">
-    <picture><source srcset="images/wheel.png" media="(prefers-reduced-motion:reduce)"><img src="images/wheel.gif" width="480" height="480" loading="lazy" alt="The round menu turns: matchup, schedule, standings, roster and settings"></picture>
+    <picture><source srcset="images/wheel.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/wheel.webp" type="image/webp"><img src="images/wheel.gif" width="480" height="480" loading="lazy" alt="The round menu turns: matchup, schedule, standings, roster and settings"></picture>
     <div><h2>Turn the wheel for the rest</h2><p>The next matchup, the full season, the standings, and the roster with player photos. Slide a finger round the edge and tap.</p></div>
   </div>
   <div class="row">
-    <picture><source srcset="images/startup.png" media="(prefers-reduced-motion:reduce)"><img src="images/startup.gif" width="480" height="480" loading="lazy" alt="The Sidelight name lights up like a neon sign"></picture>
-    <div><h2>In step with your TV</h2><p>Live data often beats the broadcast. Match Sidelight to the clock on your TV and the goal light waits for the goal. Or hide scores until you tap.</p></div>
+    <picture><source srcset="images/match.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/match.webp" type="image/webp"><img src="images/match.png" width="480" height="480" loading="lazy" alt="Match my TV: a finger taps when the TV clock shows 17:30, and the delay is set"></picture>
+    <div><h2>In step with your TV</h2><p>Live data often beats the broadcast. Tap when your TV reaches the time on the screen, and the goal light waits for your TV. Or hide scores until you tap.</p></div>
   </div>
   <div class="row">
-    <picture><source srcset="images/kaleidoscope.png" media="(prefers-reduced-motion:reduce)"><img src="images/kaleidoscope.gif" width="360" height="360" loading="lazy" alt="Kaleidoscope patterns in red, rainbow and ice blue"></picture>
+    <picture><source srcset="images/kaleidoscope.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/kaleidoscope.webp" type="image/webp"><img src="images/kaleidoscope.gif" width="360" height="360" loading="lazy" alt="Kaleidoscope patterns in red, rainbow and ice blue"></picture>
     <div><h2>Something for the intermission</h2><p>Slide two full circles round the edge of the score screen and a kaleidoscope opens. Spin it, draw on it, tilt it.</p></div>
   </div>
   <p class="small">Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026. These pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
@@ -95,6 +97,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
         <span class="note" slot="unsupported">This browser cannot install it. Open this page in Chrome or Edge on a computer.</span>
         <span class="note" slot="not-allowed">Installing only works on the secure (https) version of this page.</span>
       </esp-web-install-button>
+      <button class="go send" id="send" hidden>Send this page to my computer</button>
       <p class="small">Installing erases everything on the board, including old settings. By installing you accept the <a href="LICENSE.txt">license</a>.</p>
     </div>
     <div>
@@ -124,6 +127,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <h2>Good to know</h2>
     <div style="margin-top:18px">
     <details><summary>The browser does not find my board</summary><p>Try another cable first, as many only carry power. Then hold the BOOT button while you plug the board in, let go, and try again.</p></details>
+    <details><summary>Can I install it from my phone?</summary><p>No, plan on a computer. iPhones cannot do it at all, and most Android phones do not let the browser reach the board. You need the computer only once: setup happens on your phone, and updates arrive over Wi-Fi.</p></details>
     <details><summary>It says &ldquo;Weak signal&rdquo; or can&rsquo;t find my Wi-Fi</summary><p>The board&rsquo;s antenna is tiny, so it won&rsquo;t reach as far as your phone or laptop. Plug it in closer to your router. It remembers your details and connects by itself. If it has to stay far away, a Wi-Fi extender nearby helps. It only sees 2.4 GHz networks, not 5 GHz.</p></details>
     <details><summary>What does it send?</summary><p>There is no account and no tracking. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.</p></details>
     <details><summary>May I sell it?</summary><p>No. It is for personal use: keep it or make one as a gift, but do not sell the program or devices with it, and do not use it for business. The code is not public.</p></details>
@@ -156,5 +160,9 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
   <p>Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.</p>
   <p><a href="LICENSE.txt">License</a> &nbsp; <a href="CREDITS.txt">Credits</a></p>
 </footer>
+<script>
+const send=document.getElementById('send');
+if(navigator.share&&matchMedia('(pointer:coarse) and (hover:none)').matches){send.hidden=false;send.onclick=()=>navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(()=>{})}
+</script>
 </body>
 </html>
