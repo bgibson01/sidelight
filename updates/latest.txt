@@ -1,2 +1,2 @@
-ba198e9b61c045ea6cb2142f5a8f4e124e25c4e40ce1a4cf3548f26aa419176fed3dbc92e928c7622ea5f0cd35c55735649f2ac520df4ed9a4240f61faa5c2f2
-{"app": "sidelight", "number": 16, "name": "1.0.3", "notes": "Goals taken back no longer count", "file": "tracker-16.bin", "size": 2548608, "sha256": "f9cfebf3af52b5e99314b4eaf6e564d615dd01b3dbdd4956df3ff907c70e8abc"}
+782bce0960ea51a056e6028fd49830c6305ea69cd580e5ba388bd548fa47a567166f104661e432562ffb5708780885c98bcd4c7c8dccf2848599dc90bc5866ee
+{"app": "sidelight", "number": 17, "name": "1.0.4", "notes": "Updates and Wi-Fi setup fixed", "file": "tracker-17.bin", "size": 2554048, "sha256": "514db057e078ae3079edbdac25bfd670388478bf9bc077e1cf76b1bea911c54d"}
