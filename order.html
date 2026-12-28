@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidelight, ready built</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face{font-family:Side;font-weight:700;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-BoldItalic.woff2) format("woff2")}
+@font-face{font-family:Side;font-weight:300;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-LightItalic.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#111217;--ice:#e9f0f4;--dim:#a9b3bc;--red:#f0082c;--line:#2b2e37}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ice);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2{font-family:Side,"Arial Narrow",sans-serif;font-style:italic;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,76px)}h2{font-size:clamp(34px,5vw,48px)}
+p{margin:.6em 0 0;max-width:62ch}
+ol,ul{padding-left:1.2em;margin:.8em 0 0}li{margin:.45em 0;padding-left:.2em}
+.in{max-width:1240px;margin:auto;padding:0 max(5vw,18px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,6vw,80px)}
+.top{align-items:center;padding-block:32px}
+.top img{width:min(100%,520px);margin:auto}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shots img{width:min(100%,300px);margin:auto}
+.lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
+.price{font-size:24px;font-weight:600}
+.small{color:var(--dim);font-size:15px}
+.go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.go:hover{background:#ff2443}.go:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ice{background:var(--ice);color:#14181d;color-scheme:light;padding-block:clamp(44px,6vw,80px)}
+.ice .small{color:#4b5661}.ice .go:focus-visible{outline-color:#14181d}
+footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
+.soon{display:inline-block;margin-top:26px;padding:12px 24px;border:2px solid currentColor;border-radius:99px;font-size:18px;font-weight:600;line-height:1.2}
+@media(max-width:720px){.two{grid-template-columns:1fr}.top{gap:12px}.top img{order:-1;width:min(80vw,360px)}}
+</style>
+</head>
+<body>
+<!-- COMING SOON. To go live: 1) photos in images/, take out the line about drawings, 2) the price, 3) both "Coming soon" spans become <a class="go" href="GOOGLE FORM">Ask for one</a>, 4) take out the robots line above. -->
+<header class="in two top">
+  <div>
+    <h1>Get one ready built</h1>
+    <p class="lead">Live hockey on your desk, straight out of the box. No printing, no screws and no installing.</p>
+    <p>Each one is built and tested by hand. The price will be here when they are ready.</p>
+    <span class="soon">Coming soon</span>
+  </div>
+  <img src="images/case-three.webp" width="1000" height="1000" alt="Sidelight in a dark case on a round weighted base, showing a live game">
+</header>
+<main>
+<section class="in two" style="padding-block:20px clamp(40px,4vw,56px)">
+  <div>
+    <h2>What you get</h2>
+    <ul>
+      <li>A 1.43" round touch screen in a 3D-printed case, put together by hand</li>
+      <li>Sidelight already installed, with free updates over Wi-Fi</li>
+      <li>A weighted base that keeps it steady when you tap</li>
+      <li>A USB-C cable, already fitted through the base</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What you add</h2>
+    <ul>
+      <li>A phone, to connect it to your Wi-Fi the first time</li>
+      <li>A USB power supply</li>
+      <li>2.4 GHz Wi-Fi with a good signal</li>
+    </ul>
+  </div>
+  <p class="small" style="grid-column:1/-1;margin:0">These pictures are drawings. Photos are on the way.</p>
+  <div class="shots" style="grid-column:1/-1">
+    <img src="images/case-front.webp" width="1000" height="1000" loading="lazy" alt="Sidelight from the front">
+    <img src="images/case-back.webp" width="1000" height="1000" loading="lazy" alt="Sidelight from the back, with its name on the case">
+  </div>
+</section>
+<section class="ice" id="ask">
+  <div class="in two">
+    <div>
+      <h2>How it will work</h2>
+      <ol>
+        <li><strong>Ask for one.</strong> A short form with your name, email and state. Asking costs nothing.</li>
+        <li><strong>Get the total.</strong> You receive a PayPal invoice with the shipping included, and how long it will take.</li>
+        <li><strong>Pay when you are ready.</strong> Then yours is built, tested and shipped.</li>
+      </ol>
+      <span class="soon">Coming soon</span>
+    </div>
+    <div>
+      <h2>Shipping and returns</h2>
+      <ul>
+        <li><strong>Shipping:</strong> to the United States at first.</li>
+        <li><strong>Changed your mind?</strong> Send it back within 30 days in the condition it arrived. You pay the return shipping, and the price of the Sidelight is refunded.</li>
+        <li><strong>Arrived broken or not working?</strong> Say so within 30 days. It is repaired, replaced or refunded, and the shipping is covered.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="in"><p>Prefer to make your own? <a href="index.html">Sidelight is free to install on your own board</a>.</p><p>Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams.</p></footer>
+</body>
+</html>
