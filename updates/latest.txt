@@ -1,2 +1,2 @@
-a9db41f6cdf34836fe2b6180651a38c0e98c484887b2f23cc2fc00414abc765791e86d185c03c0e536080390b95d178e0b2ce53ceb4cfa65d65c37389465d994
-{"app": "sidelight", "number": 15, "name": "1.0.2", "notes": "Sturdier updates", "file": "tracker-15.bin", "size": 2547824, "sha256": "dbac7e7b977f2271d77bba7fccab340660b1eca55baa6822c9568ea0a8ab1f0d"}
+ba198e9b61c045ea6cb2142f5a8f4e124e25c4e40ce1a4cf3548f26aa419176fed3dbc92e928c7622ea5f0cd35c55735649f2ac520df4ed9a4240f61faa5c2f2
+{"app": "sidelight", "number": 16, "name": "1.0.3", "notes": "Goals taken back no longer count", "file": "tracker-16.bin", "size": 2548608, "sha256": "f9cfebf3af52b5e99314b4eaf6e564d615dd01b3dbdd4956df3ff907c70e8abc"}
