@@ -1,0 +1,2 @@
+88063f101fca34f74e9db7eca02af28a757c867e9373a2fea32abec98104f149e3720f40fe99c0815a1493b436eaafda16e3aa509976358d809b956a594b2dad
+{"app": "sidelight", "number": 13, "name": "1.0", "notes": "The first version", "file": "tracker-13.bin", "size": 2543088, "sha256": "594f846238e9caa5ea6494e5de545f00dfff6121125f8169c2e101ea9efd57df"}

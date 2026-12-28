@@ -1,0 +1,22 @@
+# Credits
+
+Sidelight is built with the work of many others. Thank you to all of them.
+
+| What | Used for | License |
+|---|---|---|
+| [Arduino core for ESP32](https://github.com/espressif/arduino-esp32) 4.0.0 | Runs the program on the chip | LGPL 2.1 or later |
+| [ESP-IDF](https://github.com/espressif/esp-idf) 6.1.1 | Wi-Fi, storage, secure connections | Apache 2.0, with parts under other licenses |
+| [LVGL](https://github.com/lvgl/lvgl) 8.4.0 | Draws the screens | MIT |
+| [ArduinoJson](https://github.com/bblanchon/ArduinoJson) 7.4.3 | Reads the game data | MIT |
+| [Nano SVG](https://github.com/memononen/nanosvg) | Draws the downloaded logos | zlib |
+| [Waveshare's example for this board](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.43) | Screen and touch drivers, partly changed | Apache 2.0 |
+| [Montserrat](https://github.com/JulietaUla/Montserrat) | Text and numbers | SIL Open Font License 1.1 |
+| [Barlow Condensed](https://github.com/jpt/barlow) | The Sidelight name | SIL Open Font License 1.1 |
+| [Font Awesome Free 5](https://fontawesome.com) | Icons | SIL Open Font License 1.1 |
+| [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.5.2 | The install button on the web page | Apache 2.0 |
+
+The Arduino core is used unchanged. Anyone who has Sidelight can ask, by opening an issue here, for the object files needed to link it with a changed version of
+that library, as its license allows.
+
+Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams.
+Team names and logos belong to their owners. No logos come with the program: the device fetches them for its owner.

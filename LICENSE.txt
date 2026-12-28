@@ -1,0 +1,43 @@
+SIDELIGHT LICENSE
+
+Copyright (c) 2026 bgibson01. All rights reserved.
+
+Sidelight is free for personal use. It is not open source. Anything not
+allowed here needs written permission first.
+
+You may, at no charge and not for business
+  - install and use the Sidelight program on devices you own
+  - put it on a device you give away as a personal gift
+  - share a link to this page
+  - film, photograph, review and write about it, also if your channel or
+    site earns money
+
+You may not
+  - sell, rent or lease the program, or any device that has it installed
+  - charge for installing it, or offer it together with something you sell
+  - use it in or for a business, such as on display in a bar or shop
+  - upload or share copies of the program or its files anywhere else
+  - change the program, take it apart, or build another product from it
+  - remove or hide the Sidelight name, the credits or this license
+  - use the Sidelight name or logo for another product, or suggest that
+    yours is made or approved by Sidelight
+
+If you break these terms, your permission to use Sidelight ends.
+
+Parts made by others
+  Sidelight contains software and fonts made by others, listed in CREDITS.txt.
+  Those parts stay under their own licenses, and nothing here takes away a
+  right those licenses give you. That includes changing the LGPL parts for
+  your own use, and taking the program apart to debug such a change.
+
+Rights you always have
+  Nothing here limits rights the law gives you that cannot be waived, or what
+  GitHub's own terms let its users do with a public page on GitHub.
+
+No warranty
+  Sidelight is provided as it is, without a warranty of any kind. You install
+  and use it at your own risk. As far as the law allows, its maker is not
+  liable for any damage that comes from using it.
+
+Names and logos of others
+  Team names and logos belong to their owners and are not covered here.

@@ -1,0 +1,75 @@
+<p align="center"><img src="images/startup.gif" width="300" alt="The Sidelight name lighting up on a small round screen"></p>
+
+# Sidelight
+
+**Live hockey on your desk.** Sidelight turns a small round touch screen into a live tracker for your NHL team: the score, the clock, every play on the rink, and a goal light when your team scores.
+
+It is free. You need one ready-made board, a USB cable and about ten minutes. There is nothing to solder and no code to write.
+
+### [Install Sidelight from your browser](https://bgibson01.github.io/sidelight/)
+
+| Goal light | Every play on the rink |
+|:---:|:---:|
+| <img src="images/goal.gif" width="300" alt="A power play goal: the goal light spins, then the score and scorer appear"> | <img src="images/rink.gif" width="300" alt="The puck moving across a small rink, then a save by the goalie"> |
+| **One wheel for everything** | **A kaleidoscope for the intermission** |
+| <img src="images/wheel.gif" width="300" alt="A finger turns the round menu: matchup, schedule, standings, roster, settings"> | <img src="images/kaleidoscope.gif" width="300" alt="Kaleidoscope patterns in red, rainbow and ice blue"> |
+
+*Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026. These pictures use team letters. Your Sidelight downloads the team logos for itself.*
+
+## What it does
+
+- **Live games:** score, clock, shots, power play countdown, and where on the ice each play happened
+- **Goal light:** the scorer, the time and the new score when your team scores
+- **Between games:** a countdown to the next one, the full season, standings, and the roster with photos
+- **No spoilers:** hold everything back to match your TV, or hide scores until you tap
+- **All 32 teams:** switch on the device, and the colors change with the team
+
+## What you need
+
+- **Waveshare ESP32-S3 Touch AMOLED 1.43"**, the round one with 466 x 466 pixels. Other boards will not work, even similar ones.
+- A USB-C cable that carries data, not only power
+- A computer with Chrome or Edge, for installing
+- 2.4 GHz Wi-Fi
+
+A case you can print yourself is on the way.
+
+## Install
+
+1. Plug the board into your computer.
+2. Open the [install page](https://bgibson01.github.io/sidelight/) in Chrome or Edge and press **Install Sidelight**.
+3. Pick the board from the list. It is often called "USB JTAG/serial debug unit".
+4. Wait until it says it is done, then unplug the board and plug it back in.
+
+Installing erases everything on the board, including old settings.
+
+## First start
+
+1. Scan the code on the screen with your phone to join the Sidelight's own Wi-Fi.
+2. Pick your home Wi-Fi on the page that opens.
+3. Pick your team on the Sidelight: slide a finger round the edge, then tap.
+
+## Using it
+
+- **Swipe left** for the menu wheel and **right** to go back. Turn the wheel with a finger round the edge.
+- **Match your TV:** Sidelight can be ahead of your broadcast. Open Settings, TV delay, **Match my TV** and follow the screen.
+- **Kaleidoscope:** on the score screen, slide a finger round the edge, two full circles.
+
+## Questions
+
+**The browser does not find the board.** Try another cable first, as many only carry power. Then hold the BOOT button while you plug the board in, let go, and try again.
+
+**It keeps losing Wi-Fi.** The board has a small antenna. Move it closer to the router.
+
+**Does it update itself?** Yes. It looks for a new version once a day and installs it at night. If a new version does not run well, it goes back to the old one.
+
+**What does it send?** There is no account and no tracking. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.
+
+**Other sports?** Hockey first. Basketball, baseball and football are planned as free updates.
+
+**Something is wrong or missing.** Open an issue and say what you saw and when. A photo helps.
+
+## License and credits
+
+Sidelight is free for personal use, and a device with it makes a fine gift. You may not sell it, use it for business, or share copies elsewhere. It is not open source: this page has the ready program, not the code. See the [license](LICENSE.txt) and the [work by others it is built on](CREDITS.txt).
+
+Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.
