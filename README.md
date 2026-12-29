@@ -10,7 +10,7 @@ It is free. You need one ready-made board, a USB cable and about ten minutes. Th
 
 | Goal light | Every play on the rink |
 |:---:|:---:|
-| <img src="images/goal.gif" width="300" alt="A power play goal: the goal light spins, then the score and scorer appear"> | <img src="images/rink.gif" width="300" alt="The puck moving across a small rink, then a save by the goalie"> |
+| <img src="images/goal.gif" width="300" alt="A power play goal: the puck hits the net, GOAL! lights up, then the new score and the scorer"> | <img src="images/rink.gif" width="300" alt="The puck moving across a small rink, then a save by the goalie"> |
 | **One wheel for everything** | **A kaleidoscope for the intermission** |
 | <img src="images/wheel.gif" width="300" alt="A finger turns the round menu: matchup, schedule, standings, roster, settings"> | <img src="images/kaleidoscope.gif" width="300" alt="Kaleidoscope patterns in red, rainbow and ice blue"> |
 
@@ -22,11 +22,11 @@ It is free. You need one ready-made board, a USB cable and about ten minutes. Th
 - **Goal light:** the scorer, the time and the new score when your team scores
 - **Between games:** a countdown to the next one, the full season, standings, and the roster with photos
 - **No spoilers:** hold everything back to match your TV, or hide scores until you tap
-- **All 32 teams:** switch on the device, and the colors change with the team
+- **All 32 teams:** switch on the device, and the colors change with the team. [Pick yours on the install page](https://bgibson01.github.io/sidelight/) to see it.
 
 ## What you need
 
-- The [**Waveshare ESP32-S3-Touch-AMOLED-1.43**](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm), a round touch screen board. Check the full name before you buy: the **1.43C** and the **ESP32-C6** version look almost the same, but Sidelight does not work on them.
+- The [**Waveshare ESP32-S3-Touch-AMOLED-1.43**](https://www.waveshare.com/esp32-s3-touch-amoled-1.43.htm), a round touch screen board. Check the full name before you buy: the **1.43C** and the **ESP32-C6** version look almost the same, but Sidelight does not work on them. If you plan to print the stand, get the version without the metal case.
 - A USB-C cable that carries data, not only power
 - A computer with Chrome or Edge, for installing
 - 2.4 GHz Wi-Fi
@@ -53,12 +53,15 @@ Installing erases everything on the board, including old settings.
 - **Swipe left** for the menu wheel and **right** to go back. Turn the wheel with a finger round the edge.
 - **Match your TV:** Sidelight can be ahead of your broadcast. Open Settings, TV delay, **Match my TV** and follow the screen.
 - **Kaleidoscope:** on the score screen, slide a finger round the edge, one and a half circles.
+- **The BOOT button:** press it to go back to the score. Hold it for 2 seconds and let go to see the goal light. Holding it for 10 seconds makes your Sidelight forget its Wi-Fi; it counts down on the screen first.
 
 ## Questions
 
 **The browser does not find the board.** Try another cable first, as many only carry power. Then hold the BOOT button while you plug the board in, let go, and try again.
 
 **It keeps losing Wi-Fi.** The board has a small antenna. Move it closer to the router.
+
+**How do I change the Wi-Fi?** On the Sidelight, open Settings, then Wi-Fi. **Add network** joins a new one. It remembers the last five, and **Switch network** changes between them.
 
 **Does it update itself?** Yes. It looks for a new version once a day and installs it at night. If a new version does not run well, it goes back to the old one.
 
