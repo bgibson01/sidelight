@@ -45,14 +45,14 @@ Installing erases everything on the board, including old settings.
 ## First start
 
 1. Scan the code on the screen with your phone to join the Sidelight's own Wi-Fi.
-2. Pick your home Wi-Fi on the page that opens.
+2. Scan the second code to open the Wi-Fi page, and pick your home Wi-Fi. If the page is already open, skip this code.
 3. Pick your team on the Sidelight: slide a finger round the edge, then tap.
 
 ## Using it
 
 - **Swipe left** for the menu wheel and **right** to go back. Turn the wheel with a finger round the edge.
 - **Match your TV:** Sidelight can be ahead of your broadcast. Open Settings, TV delay, **Match my TV** and follow the screen.
-- **Kaleidoscope:** on the score screen, slide a finger round the edge, two full circles.
+- **Kaleidoscope:** on the score screen, slide a finger round the edge, one and a half circles.
 
 ## Questions
 
@@ -62,7 +62,7 @@ Installing erases everything on the board, including old settings.
 
 **Does it update itself?** Yes. It looks for a new version once a day and installs it at night. If a new version does not run well, it goes back to the old one.
 
-**What does it send?** There is no account and no tracking. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.
+**What does it send?** There is no account, and nothing that identifies you. After setup your Sidelight asks whether it may be counted. If you say yes, once a day it sends a random number, its version and your team to our own small counter (hosted at Cloudflare), so we know how many are running. The number is made only for this and says nothing about you; we do not keep internet addresses. If you switch it off on the settings page, the number is deleted. If your Sidelight is not used for 90 days, it is deleted too. If you say no, nothing is sent. The install page counts visits and clicks on Install, without cookies. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.
 
 **Other sports?** Hockey first. Basketball, baseball and football are planned as free updates.
 

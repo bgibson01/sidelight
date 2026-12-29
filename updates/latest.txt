@@ -1,2 +1,2 @@
-782bce0960ea51a056e6028fd49830c6305ea69cd580e5ba388bd548fa47a567166f104661e432562ffb5708780885c98bcd4c7c8dccf2848599dc90bc5866ee
-{"app": "sidelight", "number": 17, "name": "1.0.4", "notes": "Updates and Wi-Fi setup fixed", "file": "tracker-17.bin", "size": 2554048, "sha256": "514db057e078ae3079edbdac25bfd670388478bf9bc077e1cf76b1bea911c54d"}
+662eccbb700b902c3d2d6dbba0df3b42e3595f0c5c70afe7d9e0758fd5625f415ab7b24f11f25db76da532bbf077d566c31ffb626110530bbc0d93d200d2d954
+{"app": "sidelight", "number": 18, "name": "1.1", "notes": "New animations, easier Wi-Fi", "file": "tracker-18.bin", "size": 2902928, "sha256": "0c671f8d07a3db75fbea0a5566e8d84f01e4a5441eb7e7fbabfbff12aabb9520"}

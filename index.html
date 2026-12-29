@@ -34,11 +34,12 @@ p{margin:.6em 0 0;max-width:62ch}
 .name b{font-weight:300;margin-left:.07em;color:#fff;text-shadow:0 0 .05em var(--glow),0 0 .16em var(--lamp),0 0 .4em var(--lamp)}
 .tm{font:500 .17em/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dim);vertical-align:top;position:relative;top:.9em;margin-left:.35em}
 .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
-.top picture>*{width:min(100%,520px);margin:auto}
+.film{width:min(100%,520px);margin:auto;text-align:center}.film img,.film canvas{width:100%}.say{font:italic 700 28px/1.2 Side,"Arial Narrow",sans-serif;min-height:1.2em;margin:4px auto 0}
+.film button{margin-top:8px;min-height:44px;padding:8px 20px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--dim);font:inherit;font-size:15px;cursor:pointer}.film button:hover{color:var(--ice)}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font-weight:600}
 select{max-width:100%;min-height:46px;padding:8px 14px;border:2px solid var(--red);border-radius:12px;background:#1b1d24;color:var(--ice);font:inherit;font-weight:500;cursor:pointer}
 .go{display:inline-block;margin-top:26px;padding:14px 26px;border:0;border-radius:99px;background:var(--red);color:var(--ink);font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-.go:hover{filter:brightness(1.12)}select:focus-visible,.go:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go:hover{filter:brightness(1.12)}select:focus-visible,.go:focus-visible,a:focus-visible,summary:focus-visible,.film button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(24px,6vw,80px);align-items:center;padding-block:clamp(20px,3vw,40px)}
 .row picture>*{width:min(100%,420px);margin:auto}.row:nth-child(even) picture{order:2}
 .small{color:var(--dim);font-size:15px}
@@ -53,11 +54,11 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 .note{display:block;margin-top:20px;padding:14px 18px;border:2px solid #14181d;border-radius:12px;font-weight:600}
 .send{display:block;background:#14181d;color:#fff}.send:hover{background:#2b323b}
 .extra{display:flex;align-items:center;gap:18px;margin-top:36px}.extra picture{flex:none}.extra picture>*{width:104px}.extra p{margin:0}
-@media(min-width:1000px){.in{max-width:1240px}.top{min-height:0;padding-block:36px 28px}.top picture>*{width:460px}
+@media(min-width:1000px){.in{max-width:1240px}.top{min-height:0;padding-block:36px 28px}.film{width:460px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}.grid .row{grid-template-columns:1fr;gap:18px;padding:0;align-content:start}.grid .row picture>*{width:min(100%,300px)}.grid .row:nth-child(even) picture{order:0}.grid h2{font-size:34px}
 .ice{margin-top:36px}.ice,.need{padding-block:52px}.next{padding-bottom:44px}}
 .buy{color:var(--ice);display:inline-block;margin:26px 0 0 22px;padding:14px 0}
-@media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.top picture{order:-1}.top picture>*{width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
+@media(max-width:720px){.top,.row,.two{grid-template-columns:1fr}.top{min-height:0;gap:8px}.film{order:-1;width:min(84vw,400px)}.row:nth-child(even) picture{order:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -70,7 +71,12 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <label class="pick" id="choose" hidden>Your team <select id="team"></select></label>
     <a class="go" href="#install">Put it on your board</a> <a class="buy" href="order.html">Ready built: coming soon</a>
   </div>
-  <picture data-scene="goal"><source srcset="images/goal.png" media="(prefers-reduced-motion:reduce)"><source srcset="images/goal.webp" type="image/webp"><img src="images/goal.gif" width="480" height="480" loading="lazy" alt="A power play goal: the goal light spins, then the score and the scorer appear"></picture>
+  <div class="film" id="film">
+    <picture><img src="images/startup.png" width="480" height="480" alt="The name Sidelight lit up on a round screen"></picture>
+    <canvas width="480" height="480" role="img" aria-label="A short film: pick your team, turn the wheel, schedule, standings, the countdown to a game, the puck drop, a shot, and a goal with the goal light" hidden></canvas>
+    <p class="say" aria-hidden="true" hidden></p>
+    <button type="button" hidden>Pause</button>
+  </div>
 </header>
 
 <main>
@@ -91,9 +97,9 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
   </div>
   <div class="extra">
     <picture data-scene="kaleidoscope"><source srcset="images/kaleidoscope-small.png" media="(prefers-reduced-motion:reduce)"><img src="images/kaleidoscope-small.webp" width="224" height="224" loading="lazy" alt="A kaleidoscope pattern in team colors"></picture>
-    <p><strong>And for the intermission:</strong> slide two full circles round the edge of the score screen, and a kaleidoscope opens in your team&rsquo;s colors.</p>
+    <p><strong>And for the intermission:</strong> slide one and a half circles round the edge of the score screen, and a kaleidoscope opens in your team&rsquo;s colors.</p>
   </div>
-  <p class="small"><span data-usual>Goal and rink: real plays from Penguins at Hurricanes, December 26, 2026.</span><span data-sample hidden>Goal and rink: examples with your team&rsquo;s colors and players, not real plays.</span> The pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
+  <p class="small"><span data-usual>Real plays from Penguins at Hurricanes, December 26, 2026.</span><span data-sample hidden>Example games with your team&rsquo;s colors and players, not real plays.</span> The film is an animation. The pictures use team letters. Your Sidelight downloads the team logos for itself.</p>
 </section>
 
 <section class="ice" id="install">
@@ -117,7 +123,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
       <h2>Then set it up</h2>
       <ol>
         <li>Scan the code on the screen with your phone to join the Sidelight's own Wi-Fi.</li>
-        <li>Pick your home Wi-Fi on the page that opens.</li>
+        <li>Scan the second code to open the Wi-Fi page, and pick your home Wi-Fi. If the page is already open, skip this code.</li>
         <li>Pick your team on the Sidelight itself.</li>
       </ol>
       <p>From then on it keeps itself up to date.</p>
@@ -142,7 +148,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <details><summary>The browser does not find my board</summary><p>Try another cable first, as many only carry power. Then hold the BOOT button while you plug the board in, let go, and try again.</p></details>
     <details><summary>Can I install it from my phone?</summary><p>No, plan on a computer. iPhones cannot do it at all, and most Android phones do not let the browser reach the board. You need the computer only once: setup happens on your phone, and updates arrive over Wi-Fi.</p></details>
     <details><summary>It says &ldquo;Weak signal&rdquo; or can&rsquo;t find my Wi-Fi</summary><p>The board&rsquo;s antenna is tiny, so it won&rsquo;t reach as far as your phone or laptop. Plug it in closer to your router. It remembers your details and connects by itself. If it has to stay far away, a Wi-Fi extender nearby helps. It only sees 2.4 GHz networks, not 5 GHz.</p></details>
-    <details><summary>What does it send?</summary><p>There is no account and no tracking. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.</p></details>
+    <details><summary>What does it send?</summary><p>There is no account, and nothing that identifies you. After setup your Sidelight asks whether it may be counted. If you say yes, once a day it sends a random number, its version and your team to our own small counter (hosted at Cloudflare), so we know how many are running. The number is made only for this and says nothing about you; we do not keep internet addresses. If you switch it off on the settings page, the number is deleted. If your Sidelight is not used for 90 days, it is deleted too. If you say no, nothing is sent. This page counts visits and clicks on Install, without cookies. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.</p></details>
     <details><summary>May I sell it?</summary><p>No. It is for personal use: keep it or make one as a gift, but do not sell the program or devices with it, and do not use it for business. The code is not public.</p></details>
     </div>
   </div>
@@ -154,7 +160,7 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
     <div>
       <h3>Planned</h3>
       <ul>
-        <li><strong>Around the League:</strong> check the other games when your team is off</li>
+        <li><strong>Scores:</strong> check the other games when your team is off</li>
         <li><strong>More sports:</strong> basketball, baseball and football</li>
       </ul>
     </div>
@@ -177,6 +183,13 @@ footer{padding-block:12px 56px;color:var(--dim);font-size:15px}
 <script>
 const send=document.getElementById('send');
 if(navigator.share&&matchMedia('(pointer:coarse) and (hover:none)').matches){send.hidden=false;send.onclick=()=>navigator.share({title:document.title,url:location.href.split('#')[0]}).catch(()=>{})}
+</script>
+<script>
+// Adds 1 to a total of our own counter. No cookies, and nothing about the visitor is kept.
+if(location.hostname.endsWith('.github.io')){
+  const add=f=>fetch('https://count.bgibson01.workers.dev/'+f,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{});
+  add('visit');document.querySelector('esp-web-install-button [slot=activate]').addEventListener('click',()=>add('install'),{once:true});
+}
 </script>
 </body>
 </html>
