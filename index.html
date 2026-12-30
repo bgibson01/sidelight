@@ -199,7 +199,10 @@ if(navigator.share&&matchMedia('(pointer:coarse) and (hover:none)').matches){sen
 </script>
 <script>
 // Adds 1 to a total of our own counter. No cookies, and nothing about the visitor is kept.
-if(location.hostname.endsWith('.github.io')){
+// The maker's own browsers are left out: opening the page once with #mine marks this browser, #notmine undoes it.
+let mine=false;try{if(location.hash==='#mine')localStorage.mine=1;if(location.hash==='#notmine')localStorage.removeItem('mine');mine=!!localStorage.mine}catch{}
+if(['#mine','#notmine'].includes(location.hash))alert(mine?'Visits from this browser are no longer counted.':'Visits from this browser are counted.');
+if(!mine&&location.hostname.endsWith('.github.io')){
   const add=f=>fetch('https://count.bgibson01.workers.dev/'+f,{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{});
   add('visit');document.querySelector('esp-web-install-button [slot=activate]').addEventListener('click',()=>add('install'),{once:true});
 }
