@@ -2,7 +2,7 @@
 
 # Sidelight™
 
-**Live hockey on your desk.** Sidelight turns a small round touch screen into a live tracker for your NHL team: the score, the clock, every play on the rink, and a goal light when your team scores.
+**Live hockey on your desk.** Sidelight turns a small round touch screen into a live hockey scoreboard for your NHL team: the score, the clock, every play on the rink, and a goal light when your team scores.
 
 It is free. You need one ready-made board, a USB cable and about ten minutes. There is nothing to solder and no code to write.
 
@@ -31,7 +31,13 @@ It is free. You need one ready-made board, a USB cable and about ten minutes. Th
 - A computer with Chrome or Edge, for installing
 - 2.4 GHz Wi-Fi
 
-A case you can print yourself is on the way.
+## Print the stand
+
+<img src="images/stand-front.webp" width="300" alt="Sidelight in its black printed stand, showing a live game with the rink">
+
+It leans back 20 degrees, and washers or quarters hidden in the base keep it from sliding when you tap. It prints without supports in about three hours.
+
+**[Get the stand on MakerWorld](https://makerworld.com/en/models/3970947)**: the files, the parts list and the building steps, free.
 
 ## Install
 

@@ -21,8 +21,8 @@ ol,ul{padding-left:1.2em;margin:.8em 0 0}li{margin:.45em 0;padding-left:.2em}
 .in{max-width:1240px;margin:auto;padding:0 max(5vw,18px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(28px,6vw,80px)}
 .top{align-items:center;padding-block:32px}
-.top img{width:min(100%,520px);margin:auto}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shots img{width:min(100%,300px);margin:auto}
+.top img{width:min(100%,420px);margin:auto;border-radius:16px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.shots img{width:100%;border-radius:12px}
 .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.4}
 .price{font-size:24px;font-weight:600}
 .small{color:var(--dim);font-size:15px}
@@ -36,7 +36,7 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
 </style>
 </head>
 <body>
-<!-- COMING SOON. To go live: 1) photos in images/, take out the line about drawings, 2) the price, 3) both "Coming soon" spans become <a class="go" href="GOOGLE FORM">Ask for one</a>, 4) take out the robots line above. -->
+<!-- COMING SOON. To go live: 1) the price, 2) both "Coming soon" spans become <a class="go" href="GOOGLE FORM">Ask for one</a>, 3) take out the robots line above. -->
 <header class="in two top">
   <div>
     <h1>Get one ready built</h1>
@@ -44,7 +44,7 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
     <p>Each one is built and tested by hand. The price will be here when they are ready.</p>
     <span class="soon">Coming soon</span>
   </div>
-  <img src="images/case-three.webp" width="1000" height="1000" alt="Sidelight in a dark case on a round weighted base, showing a live game">
+  <img src="images/stand-front.webp" width="1000" height="1250" alt="Sidelight in a black case on a round weighted base, showing a live game">
 </header>
 <main>
 <section class="in two" style="padding-block:20px clamp(40px,4vw,56px)">
@@ -65,10 +65,10 @@ footer{padding-block:28px 56px;color:var(--dim);font-size:15px}
       <li>2.4 GHz Wi-Fi with a good signal</li>
     </ul>
   </div>
-  <p class="small" style="grid-column:1/-1;margin:0">These pictures are drawings. Photos are on the way.</p>
   <div class="shots" style="grid-column:1/-1">
-    <img src="images/case-front.webp" width="1000" height="1000" loading="lazy" alt="Sidelight from the front">
-    <img src="images/case-back.webp" width="1000" height="1000" loading="lazy" alt="Sidelight from the back, with its name on the case">
+    <img src="images/stand-game-day.webp" width="1000" height="1250" loading="lazy" alt="Sidelight on game day: who plays, when, and on which channel">
+    <img src="images/stand-side.webp" width="1000" height="1250" loading="lazy" alt="Sidelight from the side, leaning back, with its button">
+    <img src="images/stand-back.webp" width="1000" height="1250" loading="lazy" alt="Sidelight from the back, with its name on the case">
   </div>
 </section>
 <section class="ice" id="ask">
