@@ -79,6 +79,6 @@ Installing erases everything on the board, including old settings.
 
 ## License and credits
 
-Sidelight is free for personal use, and a device with it makes a fine gift. You may not sell it, use it for business, or share copies elsewhere. It is not open source: this page has the ready program, not the code. See the [license](LICENSE.txt) and the [work by others it is built on](CREDITS.txt).
+Sidelight is free for personal use, and a device with it makes a fine gift. You may not sell it, use it for business, or share copies elsewhere. One that came ready built from me may be resold. It is not open source: this page has the ready program, not the code. See the [license](LICENSE.txt) and the [work by others it is built on](CREDITS.txt).
 
 Sidelight is a fan project. It is not affiliated with, endorsed or sponsored by the National Hockey League or any of its teams. Team names and logos belong to their owners. It depends on the league's public game data, which could change or stop.

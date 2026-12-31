@@ -12,8 +12,13 @@ You may, at no charge and not for business
   - film, photograph, review and write about it, also if your channel or
     site earns money
 
+If your device came ready built from the maker of Sidelight, you may also
+  - sell that device, or give it to anyone, with the program on it. This
+    license then goes with it to the next owner
+
 You may not
-  - sell, rent or lease the program, or any device that has it installed
+  - otherwise sell, rent or lease the program, or any device that has it
+    installed
   - charge for installing it, or offer it together with something you sell
   - use it in or for a business, such as on display in a bar or shop
   - upload or share copies of the program or its files anywhere else
