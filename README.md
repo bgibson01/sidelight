@@ -63,7 +63,7 @@ Installing erases everything on the board, including old settings.
 
 ## Questions
 
-**The browser does not find the board.** Try another cable first, as many only carry power. Then hold the BOOT button while you plug the board in, let go, and try again.
+**The browser does not find the board, or says "No compatible devices found".** Try another cable first. Many only carry power, and the screen lights up either way. Then hold the BOOT button while you plug the board in, let go, and try again.
 
 **It keeps losing Wi-Fi.** The board has a small antenna. Move it closer to the router.
 
