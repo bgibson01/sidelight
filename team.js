@@ -108,7 +108,7 @@ const ICONS = {   // around 0,0, about 34 wide
   Roster(c) { for (const [x, y, r] of [[-12, -7, 4.5], [12, -7, 4.5], [0, -8, 6.5]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill() } for (const [x, w, y] of [[-13, 10, 0], [13, 10, 0]]) { c.beginPath(); c.roundRect(x - w / 2, y, w, 9, 4); c.fill() } c.beginPath(); c.roundRect(-10, 1, 20, 13, 6); c.fill() },
   Settings(c) { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8; for (const [d, r] of [[-.26, 12], [-.16, 17], [.16, 17], [.26, 12]]) c.lineTo(r * Math.cos(a + d), r * Math.sin(a + d)) } c.fill(); c.fillStyle = c.hole; c.beginPath(); c.arc(0, 0, 5.5, 0, TAU); c.fill() }
 };
-const PARTS = [['Matchup', ''], ['Schedule', 'The full season'], ['Standings', 'Your division'], ['Roster', 'With photos'], ['Settings', 'Brightness, Wi-Fi\nand more']];
+const PARTS = [['Matchup', '', '#ff8a3c'], ['Schedule', 'The full season', '#4da3ff'], ['Standings', 'Your division', '#ffc23c'], ['Roster', 'With photos', '#b78cff'], ['Settings', 'Brightness, Wi-Fi\nand more', '#b9bec4']];   // the icons have the same colors for every team
 function wheel(c, T, turn) {   // turn = which part is at the top; may be between two
   const near = ((Math.round(turn) % 5) + 5) % 5, step = TAU / 5;
   for (let i = 0; i < 5; i++) {
@@ -117,21 +117,20 @@ function wheel(c, T, turn) {   // turn = which part is at the top; may be betwee
     c.strokeStyle = '#000'; c.lineWidth = 7; c.beginPath(); c.moveTo(240 + 90 * Math.cos(mid + step / 2), 240 + 90 * Math.sin(mid + step / 2)); c.lineTo(240 + 202 * Math.cos(mid + step / 2), 240 + 202 * Math.sin(mid + step / 2)); c.stroke();
   }
   for (let i = 0; i < 5; i++) {
-    const mid = (i - turn) * step - Math.PI / 2, on = i === near, ink = on ? inkOn(T.fill) : css(T.icon), x = 240 + 149 * Math.cos(mid), y = 240 + 149 * Math.sin(mid);
+    const mid = (i - turn) * step - Math.PI / 2, on = i === near, ink = on ? inkOn(T.fill) : PARTS[i][2], x = 240 + 149 * Math.cos(mid), y = 240 + 149 * Math.sin(mid);
     c.save(); c.translate(x, y - 11); c.fillStyle = c.strokeStyle = ink; c.hole = on ? css(T.fill) : '#171c1f'; ICONS[PARTS[i][0]](c); c.restore();
     text(c, PARTS[i][0], x, y + 21, 16, on ? inkOn(T.fill) : '#fff');
   }
   c.fillStyle = '#000'; c.beginPath(); c.arc(240, 240, 94, 0, TAU); c.fill(); ring(c, 92, 0, TAU, '#333', 5);
   c.fillStyle = '#fff'; c.beginPath(); c.moveTo(240, 127); c.lineTo(253, 147); c.lineTo(227, 147); c.fill();
-  text(c, PARTS[near][0], 240, 228, 30); (PARTS[near][1] || `${T.other} at ${T.id}`).split('\n').forEach((l, i) => text(c, l, 240, 264 + i * 18, 16, DIM));
-  c.strokeStyle = DIM; c.lineWidth = 2.4; c.beginPath(); c.moveTo(243, 305); c.lineTo(237, 311); c.lineTo(243, 317); c.stroke();
+  text(c, PARTS[near][0], 240, 211, 30); (PARTS[near][1] || `${T.other} at ${T.id}`).split('\n').forEach((l, i, all) => text(c, l, 240, 250 - (all.length - 1) * 8 + i * 17, 15.5, DIM));
+  pill(c, 240, 297, 72, 33, '#2a2a2e'); c.strokeStyle = '#fff'; c.lineWidth = 2.8; c.beginPath(); c.moveTo(242, 290); c.lineTo(235, 297); c.lineTo(242, 304); c.stroke();
 }
-function dial(c, T, value, say) {
-  const from = Math.PI * .75, all = Math.PI * 1.5, k = value / 60, a = from + all * k; c.lineCap = 'round';
-  ring(c, 171, from, from + all, '#262626', 36); if (value) ring(c, 171, from, a, css(T.fill), 36); c.lineCap = 'butt';
-  c.fillStyle = '#fff'; c.beginPath(); c.arc(240 + 171 * Math.cos(a), 240 + 171 * Math.sin(a), 21, 0, TAU); c.fill();
-  c.strokeStyle = css(T.icon); c.lineWidth = 3.4; c.beginPath(); c.roundRect(223, 160, 34, 24, 3); c.moveTo(232, 190); c.lineTo(248, 190); c.stroke();
-  text(c, value ? String(value) : 'Off', 240, 241, 42); text(c, say, 240, 296, 22, DIM); pill(c, 240, 345, 178, 40, css(T.fill)); text(c, 'Match my TV', 240, 346, 19, inkOn(T.fill)); back(c);
+function delay(c, T, value, say, lit) {   // lit: + is being tapped
+  c.strokeStyle = css(T.icon); c.lineWidth = 3.4; c.beginPath(); c.roundRect(223, 106, 34, 24, 3); c.moveTo(232, 136); c.lineTo(248, 136); c.stroke();
+  text(c, value ? String(value) : 'Off', 240, 203, value ? 84 : 62); text(c, say, 240, 262, 24, DIM);
+  for (const s of [-1, 1]) { pill(c, 240 + s * 136, 200, 72, 72, s > 0 && lit ? '#7f7f82' : '#2a2a2e'); c.fillStyle = value || s > 0 ? '#fff' : '#77777a'; c.fillRect(240 + s * 136 - 10, 198.5, 20, 3); if (s > 0) c.fillRect(240 + s * 136 - 1.5, 190, 3, 20) }
+  pill(c, 240, 330, 181, 47, css(T.fill)); text(c, 'Match my TV', 240, 331, 18, inkOn(T.fill)); back(c);
 }
 // Glass in both goal light colors, seen between two mirrors. [distance, size, corners, turns, sway, color]
 const GLASS = [[190,74,5,1,2,0],[128,66,4,-1,1,1],[70,58,5,1,-2,0],[165,52,3,-2,3,1],[105,46,4,2,-1,0],[205,44,4,-1,-3,1],[42,40,3,2,2,1],[150,34,5,-2,-2,0],[84,30,3,3,3,1],[186,24,5,2,1,2],[122,20,4,-3,-2,2],[56,17,3,-2,-3,2],[20,15,4,1,1,0]];
@@ -174,13 +173,13 @@ const SCENES = {   // length in seconds, the still picture, and what to draw
     const q = t - 2.4, stops = [0, -1, -2, -3, -4, -5], i = Math.min(5, Math.floor(q / 1.7)), k = clamp((q - i * 1.7 - .8) / .9), s = k * k * (3 - 2 * k); wheel(c, T, i >= 5 ? 0 : stops[i] - s);
   }],
   match: [11, 3.6, (c, T, t) => {
-    if (t < 2) { dial(c, T, 0, 'TV delay'); return finger(c, 300, 345, clamp((t - 1.5) * 5)) }
+    if (t < 2) { delay(c, T, 0, 'TV delay'); return finger(c, 300, 332, clamp((t - 1.5) * 5)) }
     if (t < 6.6) {
       const done = t > 4.9; text(c, '8:07 PM', 240, 65, 17, DIM); text(c, done ? 'MATCHED' : 'MATCH MY TV', 240, 96, 23, css(T.me)); text(c, done ? '24' : '17:30', 240, 193, 98);
       if (done) text(c, 'seconds of TV delay', 240, 277, 26); else { text(c, 'Tap when the clock', 240, 264, 25); text(c, 'on your TV shows this', 240, 291, 25) }
       back(c); return finger(c, 240, 320, done ? 1 - clamp((t - 5) * 4) : clamp((t - 4.5) * 5));
     }
-    dial(c, T, 24, 'seconds');
+    const more = t > 8.6; delay(c, T, more ? 25 : 24, 'seconds', more && t < 8.8); finger(c, 376, 206, Math.min(clamp((t - 8.1) * 5), 1 - clamp((t - 8.8) * 4)));   // + adds one second
   }],
   kaleidoscope: [48, 5, kaleidoscope]
 };

@@ -56,7 +56,7 @@ Installing erases everything on the board, including old settings.
 
 ## Using it
 
-- **Swipe left** for the menu wheel and **right** to go back. Turn the wheel with a finger round the edge.
+- **Tap the score** or swipe left for the menu wheel. Tap its middle or swipe right to go back. Turn the wheel with a finger round the edge.
 - **Match your TV:** Sidelight can be ahead of your broadcast. Open Settings, TV delay, **Match my TV** and follow the screen.
 - **Kaleidoscope:** on the score screen, slide a finger round the edge, one and a half circles.
 - **The BOOT button:** press it to go back to the score. Hold it for 2 seconds and let go to see the goal light. Holding it for 10 seconds makes your Sidelight forget its Wi-Fi; it counts down on the screen first.
@@ -69,13 +69,15 @@ Installing erases everything on the board, including old settings.
 
 **How do I change the Wi-Fi?** On the Sidelight, open Settings, then Wi-Fi. **Add network** joins a new one. It remembers the last five, and **Switch network** changes between them.
 
-**Does it update itself?** Yes. It looks for a new version once a day and installs it at night. If a new version does not run well, it goes back to the old one.
+**Does it update itself?** Yes. [See what's new](CHANGELOG.md). It looks for a new version once a day and installs it at night. If a new version does not run well, it goes back to the old one.
 
-**What does it send?** There is no account, and nothing that identifies you. After setup your Sidelight asks whether it may be counted. If you say yes, once a day it sends a random number, its version and your team to our own small counter (hosted at Cloudflare), so we know how many are running. The number is made only for this and says nothing about you; we do not keep internet addresses. If you switch it off on the settings page, the number is deleted. If your Sidelight is not used for 90 days, it is deleted too. If you say no, nothing is sent. The install page counts visits and clicks on Install, without cookies. It fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.
+**What does it send?** Nothing about you. No account, no ads, no data sold. After setup your Sidelight asks once whether it may be counted. If you say yes, it says hello once a day with three things: a random number, its version and your team. That is how I know how many are out there. Say no and it sends me nothing, and everything works the same.
+
+The details: the random number is made only for this, and goes to my own small counter (hosted at Cloudflare). Internet addresses are not kept. If you switch counting off on the settings page, the number is deleted. If your Sidelight is not used for 90 days, it is deleted too. The install page counts visits and clicks on Install, without cookies. Your Sidelight fetches game data, logos and photos from the league, the time from public time servers, and new versions from GitHub. While connecting to Wi-Fi it also opens a small Google test page to check for internet. Your Wi-Fi password stays on the device.
 
 **Other sports?** Hockey first. Basketball, baseball and football are planned as free updates.
 
-**Something is wrong or missing.** Open an issue and say what you saw and when. A photo helps.
+**Something is wrong or missing, or you have an idea.** [Tell me here](https://bgibson01.github.io/sidelight/contact.html), no account needed, or open an issue. Say what you saw and when. I read everything, but can't always reply.
 
 ## License and credits
 
