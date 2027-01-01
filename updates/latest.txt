@@ -1,2 +1,2 @@
-662eccbb700b902c3d2d6dbba0df3b42e3595f0c5c70afe7d9e0758fd5625f415ab7b24f11f25db76da532bbf077d566c31ffb626110530bbc0d93d200d2d954
-{"app": "sidelight", "number": 18, "name": "1.1", "notes": "New animations, easier Wi-Fi", "file": "tracker-18.bin", "size": 2902928, "sha256": "0c671f8d07a3db75fbea0a5566e8d84f01e4a5441eb7e7fbabfbff12aabb9520"}
+9a02ad38708e75163de226f76f781cbe9bf364017e6033afd0d5897e6349e557f9c508c76c2a599a13cc1572d267d458d7742e887e1ba5c7dcb094e6102c5f5e
+{"app": "sidelight", "number": 19, "name": "1.2", "notes": "Much steadier game clock", "file": "tracker-19.bin", "size": 2941648, "sha256": "317ef9531789c9a3c4bf5e27bfd8878b81b45fa47c3a4f45598632ce206c0b50"}
